@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(270deg,#ff6a88,#ff99ac,#ff4d6d,#ff6a88);
+background-size:800% 800%;
+animation:bgMove 10s infinite;
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.start-screen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:9999;
+}
+
+.start-btn{
+padding:15px 40px;
+font-size:20px;
+border:none;
+border-radius:30px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+}
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.hero h1{
+font-size:60px;
+animation:pop 2s infinite alternate;
+}
+
+@keyframes pop{
+from{transform:scale(1)}
+to{transform:scale(1.1)}
+}
+
+.slideshow img{
+width:430px;
+height:320px;
+object-fit:cover;
+border-radius:20px;
+margin-top:20px;
+box-shadow:0 0 25px pink;
+}
+
+/* Floating text */
+
+.floatText{
+position:fixed;
+bottom:-20px;
+font-size:22px;
+font-weight:bold;
+animation:floatUp 7s linear forwards;
+color:white;
+text-shadow:0 0 10px pink;
+}
+
+@keyframes floatUp{
+to{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+/* Fireworks */
+
+.firework{
+position:fixed;
+width:8px;
+height:8px;
+border-radius:50%;
+animation:explode 1.2s forwards;
+}
+
+@keyframes explode{
+to{
+transform:translate(var(--x),var(--y));
+opacity:0;
+}
+}
+
+/* Gallery */
+
+.gallery{
+padding:80px 20px;
+background:#ffc0cb;
+}
+
+.photo-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+max-width:900px;
+margin:auto;
+}
+
+.photo-grid img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:15px;
+box-shadow:0 0 20px pink;
+transition:0.4s;
+}
+
+.photo-grid img:hover{
+transform:scale(1.05);
+}
+
+/* LAST PHOTO CENTER */
+
+.photo-grid img:last-child{
+grid-column:2/3;
+}
+
+/* Secret message */
+
+.secret-btn{
+margin-top:40px;
+padding:12px 25px;
+border:none;
+border-radius:25px;
+background:white;
+color:#ff4d6d;
+font-size:16px;
+cursor:pointer;
+}
+
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+display:none;
+justify-content:center;
+align-items:center;
+}
+
+.popup-box{
+background:white;
+color:black;
+padding:30px;
+border-radius:10px;
+max-width:400px;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="start-screen" id="startScreen">
+<h1>🎉 Surprise 🎂</h1>
+<button class="start-btn" onclick="startSite()">Start Celebration</button>
+</div>
+
+<audio id="music" loop>
+<source src="birthday-song.mp3" type="audio/mpeg">
+</audio>
+
+<section class="hero">
+
+<h1>🎂 Happy Birthday Avuuu ❤️</h1>
+<p>Today is all about celebrating you</p>
+
+<div class="slideshow">
+<img id="slide" src="photo1.jpeg">
+</div>
+
+</section>
+
+<section class="gallery">
+
+<h2>Our Memories 📸</h2>
+
+<div class="photo-grid">
+
+<img src="gallery1.jpeg">
+<img src="gallery2.jpeg">
+<img src="gallery3.jpeg">
+<img src="gallery4.jpeg">
+<img src="gallery5.jpeg">
+<img src="gallery6.jpeg">
+<img src="gallery7.jpeg">
+
+</div>
+
+<button class="secret-btn" onclick="openMessage()">Secret Message 💌</button>
+
+</section>
+
+<div class="popup" id="messageBox">
+
+<div class="popup-box">
+
+<h2>💌 Secret Message</h2>
+
+<p> YAYAYAYAYA HAPPPPPPY BIRTHDAY AVUUU!!! <BR>
+THANKS FOR COMING INTO MY LIFE.... TEKO PTA NHI KITNI SMOOOTH<BR> HO CHUKI HAI LIFE 14 JUNE K BAAD SE...<BR>
+KBHI KBHI TOH SOCHTA ME BHI KYA SHI ME ITNA CARING OR UNDERSTANDING INSAAN ME DESERVE KRTA <BR> LEKIN THEEK HAI KUCH ACHE KARAM RHE HONGE HEHEHEH....<BR>
+HIGHLY OBLIGED TO HAVE SUCH A BEAUTIFUL AND A SMART PARTNER.... A COMPLETE PACKAGE<BR>
+AS ALWAYS TOGETHER WE GROW AND PLZZZZ JUST STAY WITH ME<BR>
+IT'S YOUR DAY YAYAYAYAYAYAY ENJOYYYYYYYYY<3<3<3!!!
+I LOVE U AVUUU ❤️<br><br>
+HEPPPPPY BIRTHDAY ONCE AGAIN TO MY FOREVER FAVOURITE PERSON <br><br>
+ILSM <3
+</p>
+
+<button onclick="closeMessage()">Close</button>
+
+</div>
+
+</div>
+
+<script>
+
+let music=document.getElementById("music")
+
+function startSite(){
+music.play()
+document.getElementById("startScreen").style.display="none"
+startFireworks()
+}
+
+/* Floating text */
+
+function createFloat(){
+let text=document.createElement("div")
+text.className="floatText"
+text.innerHTML="🎂 Happy Birthday Avuuu ❤️"
+text.style.left=Math.random()*100+"vw"
+document.body.appendChild(text)
+setTimeout(()=>{text.remove()},7000)
+}
+
+setInterval(createFloat,900)
+
+/* Slideshow */
+
+let images=[
+"photo1.jpeg",
+"photo2.jpeg",
+"photo3.jpeg",
+"photo4.jpeg",
+"photo5.jpeg",
+"photo6.jpeg",
+"photo7.jpeg"
+]
+
+let i=0
+
+setInterval(()=>{
+i=(i+1)%images.length
+document.getElementById("slide").src=images[i]
+},3000)
+
+/* Fireworks */
+
+function createFirework(){
+
+let colors=["#ff4d6d","#ffd166","#06d6a0","#118ab2","#ef476f"]
+
+for(let i=0;i<40;i++){
+
+let f=document.createElement("div")
+f.className="firework"
+
+let x=(Math.random()-0.5)*500+"px"
+let y=(Math.random()-0.5)*500+"px"
+
+f.style.left=Math.random()*100+"vw"
+f.style.top=Math.random()*100+"vh"
+
+f.style.background=colors[Math.floor(Math.random()*colors.length)]
+
+f.style.setProperty("--x",x)
+f.style.setProperty("--y",y)
+
+document.body.appendChild(f)
+
+setTimeout(()=>{f.remove()},1200)
+
+}
+}
+
+function startFireworks(){
+setInterval(createFirework,1800)
+}
+
+/* Secret message */
+
+function openMessage(){
+document.getElementById("messageBox").style.display="flex"
+}
+
+function closeMessage(){
+document.getElementById("messageBox").style.display="none"
+}
+
+</script>
+
+</body>
+</html>
